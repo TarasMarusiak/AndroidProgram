@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="medical_primary">#006A60</color> <color name="medical_primary_light">#74F8E5</color> <color name="medical_secondary">#4A635F</color> <color name="medical_background">#F4FBFA</color> <color name="medical_surface">#FFFFFF</color> <color name="medical_text_primary">#191C1B</color> <color name="medical_text_secondary">#3F4947</color> <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="medical_error">#BA1A1A</color> </resources>
