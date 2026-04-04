@@ -1,6 +1,5 @@
 package com.example.hospital
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -19,17 +18,17 @@ class MenuActivity : AppCompatActivity() {
         val btnProfile = findViewById<Button>(R.id.btnProfile)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
 
-        val sharedPreferences = getSharedPreferences("HospitalPrefs", Context.MODE_PRIVATE)
+        val sharedPreferences = getSharedPreferences("HospitalPrefs", MODE_PRIVATE)
         val userName = sharedPreferences.getString("userName", "")
         val userSurname = sharedPreferences.getString("userSurname", "")
-
 
         if (!userName.isNullOrEmpty() || !userSurname.isNullOrEmpty()) {
             tvGreeting.text = "Привіт, $userName $userSurname!"
         }
 
         btnList1.setOnClickListener {
-            Toast.makeText(this, "Відкриється Список 1 (Редагування)", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, PatientsActivity::class.java)
+            startActivity(intent)
         }
 
         btnList2.setOnClickListener {
@@ -41,14 +40,12 @@ class MenuActivity : AppCompatActivity() {
         }
 
         btnLogout.setOnClickListener {
-
             sharedPreferences.edit().putBoolean("isAuthorized", false).apply()
 
             Toast.makeText(this, "Ви вийшли з акаунта", Toast.LENGTH_SHORT).show()
 
-
             val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)gi
+            startActivity(intent)
 
             finish()
         }

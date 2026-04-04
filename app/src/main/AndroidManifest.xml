@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Hospital">
         <activity
+            android:name=".PatientsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PatientAdapter"
+            android:exported="false" />
+        <activity
             android:name=".MenuActivity"
             android:exported="false" />
         <activity
