@@ -32,11 +32,13 @@ class MenuActivity : AppCompatActivity() {
         }
 
         btnList2.setOnClickListener {
-            Toast.makeText(this, "Відкриється Список 2 (Інформаційний)", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, InfoListActivity::class.java)
+            startActivity(intent)
         }
 
         btnProfile.setOnClickListener {
-            Toast.makeText(this, "Відкриється Профіль", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
         }
 
         btnLogout.setOnClickListener {
