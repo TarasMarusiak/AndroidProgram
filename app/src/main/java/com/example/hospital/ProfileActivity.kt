@@ -21,14 +21,12 @@ class ProfileActivity : AppCompatActivity() {
     private lateinit var etProfileEmail: TextInputEditText
     private lateinit var etProfileDob: TextInputEditText
 
-    // Сучасний спосіб відкрити ГАЛЕРЕЮ
     private val galleryLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        uri?.let { ivProfilePhoto.setImageURI(it) } // Якщо користувач вибрав фото, ставимо його в кружечок
+        uri?.let { ivProfilePhoto.setImageURI(it) }
     }
 
-    // Сучасний спосіб відкрити КАМЕРУ (робить прев'ю фотографії)
     private val cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap: Bitmap? ->
-        bitmap?.let { ivProfilePhoto.setImageBitmap(it) } // Якщо користувач зробив фото, ставимо його
+        bitmap?.let { ivProfilePhoto.setImageBitmap(it) }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +48,6 @@ class ProfileActivity : AppCompatActivity() {
         val btnChangePhoto = findViewById<Button>(R.id.btnChangePhoto)
         val btnSaveProfile = findViewById<Button>(R.id.btnSaveProfile)
 
-        // 1. Завантажуємо існуючі дані з тимчасової бази
         val sharedPrefs = getSharedPreferences("HospitalPrefs", Context.MODE_PRIVATE)
         val savedName = sharedPrefs.getString("userName", "")
         val savedSurname = sharedPrefs.getString("userSurname", "")
@@ -59,7 +56,6 @@ class ProfileActivity : AppCompatActivity() {
         etProfileEmail.setText(sharedPrefs.getString("userEmail", ""))
         etProfileDob.setText(sharedPrefs.getString("userDob", ""))
 
-        // 2. Логіка Календаря (DatePickerDialog)
         etProfileDob.setOnClickListener {
             val calendar = Calendar.getInstance()
             val dpd = DatePickerDialog(this, { _, year, month, day ->
@@ -69,21 +65,19 @@ class ProfileActivity : AppCompatActivity() {
             dpd.show()
         }
 
-        // 3. Вибір джерела для фото (Pop-up меню)
         btnChangePhoto.setOnClickListener {
             val options = arrayOf("Зробити фото (Камера)", "Обрати з Галереї")
             AlertDialog.Builder(this)
                 .setTitle("Виберіть джерело")
                 .setItems(options) { _, which ->
                     when (which) {
-                        0 -> cameraLauncher.launch(null)     // Запускаємо камеру
-                        1 -> galleryLauncher.launch("image/*") // Запускаємо галерею
+                        0 -> cameraLauncher.launch(null)
+                        1 -> galleryLauncher.launch("image/*")
                     }
                 }
                 .show()
         }
 
-        // 4. Збереження нових даних
         btnSaveProfile.setOnClickListener {
             val newFullName = etProfileName.text.toString().trim()
             val newEmail = etProfileEmail.text.toString().trim()
@@ -94,12 +88,10 @@ class ProfileActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Розбиваємо ім'я та прізвище назад (спрощений варіант)
             val parts = newFullName.split(" ", limit = 2)
             val newName = parts.getOrNull(0) ?: ""
             val newSurname = parts.getOrNull(1) ?: ""
 
-            // Зберігаємо зміни
             sharedPrefs.edit().apply {
                 putString("userName", newName)
                 putString("userSurname", newSurname)
@@ -109,7 +101,7 @@ class ProfileActivity : AppCompatActivity() {
             }
 
             Toast.makeText(this, "Профіль успішно оновлено!", Toast.LENGTH_SHORT).show()
-            finish() // Закриваємо профіль і повертаємось в меню
+            finish()
         }
     }
 

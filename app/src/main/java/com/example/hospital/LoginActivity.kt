@@ -25,14 +25,13 @@ class LoginActivity : AppCompatActivity() {
             val inputLogin = etLogin.text.toString().trim()
             val inputPassword = etPassword.text.toString().trim()
 
-            // Отримуємо збережені дані
+
             val savedLogin = sharedPreferences.getString("userLogin", "")
             val savedPassword = sharedPreferences.getString("userPassword", "")
 
-            // Логіка порівняння
+
             if (inputLogin.isNotEmpty() && inputPassword.isNotEmpty()) {
                 if (inputLogin == savedLogin && inputPassword == savedPassword) {
-                    // Session Management: зберігаємо прапорець isAuthorized = true
                     sharedPreferences.edit().putBoolean("isAuthorized", true).apply()
 
                     Toast.makeText(this, "Вхід успішний!", Toast.LENGTH_SHORT).show()
@@ -46,7 +45,7 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
-        // Перехід на екран реєстрації
+
         tvGoToRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }

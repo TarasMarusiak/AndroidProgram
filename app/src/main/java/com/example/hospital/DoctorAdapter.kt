@@ -15,7 +15,7 @@ class DoctorAdapter(
     class DoctorViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvName: TextView = view.findViewById(R.id.tvDoctorName)
 
-        // Змінюємо tvDoctorInfo на tvDoctorSpecialty, щоб збігалося з XML
+
         val tvInfo: TextView = view.findViewById(R.id.tvDoctorSpecialty)
     }
 
@@ -30,9 +30,8 @@ class DoctorAdapter(
         holder.tvInfo.text = "${doctor.specialization} • Каб. ${doctor.cabinet}"
 
         holder.itemView.setOnClickListener { onItemClick(doctor) }
-        // Обробка довгого натискання для видалення
         holder.itemView.setOnLongClickListener {
-            onItemLongClick(doctor) // Нам треба додати цей аргумент у конструктор адаптера
+            onItemLongClick(doctor)
             true
         }
     }

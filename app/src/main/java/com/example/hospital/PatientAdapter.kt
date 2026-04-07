@@ -27,12 +27,12 @@ class PatientAdapter(
         val patient = patientList[position]
         holder.tvPatientName.text = patient.name
 
-        // Клік по кнопці видалення
+
         holder.btnDelete.setOnClickListener {
             onDeleteClick(position)
         }
 
-        // Клік по всьому рядку для редагування
+
         holder.itemView.setOnClickListener {
             onEditClick(patient, position)
         }

@@ -15,7 +15,6 @@ class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Виправлено назву макету
         setContentView(R.layout.register_activity)
 
         val etName = findViewById<EditText>(R.id.etName)
@@ -27,7 +26,6 @@ class RegisterActivity : AppCompatActivity() {
         val etRepeatPassword = findViewById<EditText>(R.id.etRepeatPassword)
         val btnRegister = findViewById<Button>(R.id.btnRegister)
 
-        // Вибір дати народження (DatePicker)
         tvDateOfBirth.setOnClickListener {
             val calendar = Calendar.getInstance()
             val year = calendar.get(Calendar.YEAR)
@@ -49,7 +47,6 @@ class RegisterActivity : AppCompatActivity() {
             val password = etPassword.text.toString().trim()
             val repeatPassword = etRepeatPassword.text.toString().trim()
 
-            // Валідація (Перевірки)
             if (name.isEmpty() || surname.isEmpty() || selectedDateOfBirth.isEmpty() ||
                 email.isEmpty() || login.isEmpty() || password.isEmpty() || repeatPassword.isEmpty()) {
                 Toast.makeText(this, "Усі поля повинні бути заповнені!", Toast.LENGTH_SHORT).show()
@@ -71,7 +68,6 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Збереження в SharedPreferences
             val sharedPreferences = getSharedPreferences("HospitalPrefs", MODE_PRIVATE)
             val editor = sharedPreferences.edit()
 
@@ -84,7 +80,7 @@ class RegisterActivity : AppCompatActivity() {
             editor.apply()
 
             Toast.makeText(this, "Реєстрація успішна!", Toast.LENGTH_SHORT).show()
-            finish() // Повертаємось на екран логіну
+            finish()
         }
     }
 }

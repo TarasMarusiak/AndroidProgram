@@ -20,15 +20,15 @@ import kotlinx.coroutines.withContext
 
 class PatientsActivity : AppCompatActivity() {
 
-    // 1. Змінні для бази даних (знаходяться всередині класу)
+
     private lateinit var db: AppDatabase
     private lateinit var patientDao: PatientDao
 
     private var tempFileList = mutableListOf<Uri>()
-    private val patientsList = mutableListOf<Patient>() // Тепер список порожній, завантажимо з бази
+    private val patientsList = mutableListOf<Patient>()
     private lateinit var adapter: PatientAdapter
 
-    // Реєструємо вибір файлів
+
     private val filePickerLauncher = registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
         tempFileList.addAll(uris)
         Toast.makeText(this, "Додано файлів: ${uris.size}", Toast.LENGTH_SHORT).show()
@@ -45,7 +45,6 @@ class PatientsActivity : AppCompatActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
 
-        // 2. Ініціалізуємо базу даних ТУТ (в onCreate)
         db = AppDatabase.getDatabase(this)
         patientDao = db.patientDao()
 
@@ -66,7 +65,6 @@ class PatientsActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
-        // 3. Завантажуємо дані з бази при старті
         loadPatientsFromDb()
 
         fabAdd.setOnClickListener {
@@ -79,7 +77,6 @@ class PatientsActivity : AppCompatActivity() {
         return true
     }
 
-    // Функція для завантаження пацієнтів
     private fun loadPatientsFromDb() {
         lifecycleScope.launch(Dispatchers.IO) {
             val data = patientDao.getAllPatients()
@@ -121,7 +118,6 @@ class PatientsActivity : AppCompatActivity() {
             .setPositiveButton("Зберегти") { _, _ ->
                 val name = etName.text.toString().trim()
                 if (name.isNotEmpty()) {
-                    // 4. Логіка збереження в базу
                     lifecycleScope.launch(Dispatchers.IO) {
                         if (patient != null) {
                             // Оновлюємо існуючого
@@ -131,7 +127,6 @@ class PatientsActivity : AppCompatActivity() {
                             patient.attachedFiles = tempFileList.toMutableList()
                             patientDao.update(patient)
                         } else {
-                            // Створюємо нового (id ставимо 0, Room сам згенерує правильний)
                             val newPatient = Patient(
                                 id = 0,
                                 name = name,
@@ -141,7 +136,6 @@ class PatientsActivity : AppCompatActivity() {
                             )
                             patientDao.insert(newPatient)
                         }
-                        // Оновлюємо список на екрані
                         loadPatientsFromDb()
                     }
                 }
@@ -150,7 +144,6 @@ class PatientsActivity : AppCompatActivity() {
             .show()
     }
 
-    // 5. Логіка видалення з бази
     private fun deletePatientFromDb(patient: Patient) {
         AlertDialog.Builder(this)
             .setTitle("Видалення")
@@ -158,7 +151,7 @@ class PatientsActivity : AppCompatActivity() {
             .setPositiveButton("Так") { _, _ ->
                 lifecycleScope.launch(Dispatchers.IO) {
                     patientDao.delete(patient)
-                    loadPatientsFromDb() // Перезавантажуємо список
+                    loadPatientsFromDb()
                 }
             }
             .setNegativeButton("Ні", null)

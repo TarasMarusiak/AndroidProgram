@@ -13,12 +13,10 @@ data class Patient(
     @ColumnInfo(name = "diagnosis") var diagnosis: String = "",
     @ColumnInfo(name = "generalInfo") var generalInfo: String = "",
 
-    // Room не вміє автоматично зберігати списки (MutableList),
-    // тому ми додаємо @Ignore, щоб проєкт скомпілювався прямо зараз.
     @Ignore
     var attachedFiles: MutableList<Uri> = mutableListOf()
 ) {
-    // Цей конструктор потрібен Room, щоб він знав, як створювати пацієнта з бази
+
     constructor(id: Int, name: String, diagnosis: String, generalInfo: String) :
             this(id, name, diagnosis, generalInfo, mutableListOf())
 }

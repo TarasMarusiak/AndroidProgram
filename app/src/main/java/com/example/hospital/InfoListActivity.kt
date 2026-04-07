@@ -25,11 +25,11 @@ class InfoListActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_info_list)
 
-        // Налаштування стрілочки назад (системної)
+
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = "Довідник лікарів"
 
-        // Налаштування твоєї кастомної кнопки назад
+
         val btnBack = findViewById<ImageButton>(R.id.btnBack)
         btnBack.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
@@ -37,13 +37,13 @@ class InfoListActivity : AppCompatActivity() {
 
         db = AppDatabase.getDatabase(this)
 
-        // Ініціалізація адаптера з обробкою кліків
+
         adapter = DoctorAdapter(doctorsList,
             onItemClick = { doctor ->
-                showDoctorDialog(doctor) // Редагування при звичайному кліку
+                showDoctorDialog(doctor)
             },
             onItemLongClick = { doctor ->
-                showDeleteConfirmation(doctor) // Видалення при довгому кліку
+                showDeleteConfirmation(doctor)
             }
         )
 
@@ -51,13 +51,13 @@ class InfoListActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
-        // 1. Завантажуємо дані з бази при відкритті
+
         loadDoctors()
 
-        // 2. Кнопка додавання нового лікаря
+
         val fabAdd = findViewById<FloatingActionButton>(R.id.fabAddDoctor)
         fabAdd.setOnClickListener {
-            showDoctorDialog(null) // Передаємо null, щоб відкрити чисте вікно "Додати"
+            showDoctorDialog(null)
         }
     }
 
@@ -77,7 +77,6 @@ class InfoListActivity : AppCompatActivity() {
         }
     }
 
-    // Універсальна функція для Додавання та Редагування
     private fun showDoctorDialog(doctor: Doctor?) {
         val builder = AlertDialog.Builder(this)
         builder.setTitle(if (doctor == null) "Додати лікаря" else "Редагувати дані")
@@ -86,15 +85,13 @@ class InfoListActivity : AppCompatActivity() {
         layout.orientation = LinearLayout.VERTICAL
         layout.setPadding(60, 40, 60, 0)
 
-        // Функція для створення підписів (label) над полями
         fun createLabel(text: String) = TextView(this).apply {
             this.text = text
-            this.textSize = 12f // Коригування розміру шрифту
+            this.textSize = 12f
             this.setPadding(10, 20, 0, 0)
             this.setTextColor(android.graphics.Color.GRAY)
         }
 
-        // Поле ПІБ
         layout.addView(createLabel("ПІБ лікаря:"))
         val etName = EditText(this).apply {
             setText(doctor?.name)
@@ -102,7 +99,6 @@ class InfoListActivity : AppCompatActivity() {
         }
         layout.addView(etName)
 
-        // Поле Спеціалізація
         layout.addView(createLabel("Спеціалізація:"))
         val etSpec = EditText(this).apply {
             setText(doctor?.specialization)
@@ -110,7 +106,6 @@ class InfoListActivity : AppCompatActivity() {
         }
         layout.addView(etSpec)
 
-        // Поле Кабінет
         layout.addView(createLabel("Номер кабінету:"))
         val etCab = EditText(this).apply {
             setText(doctor?.cabinet)
@@ -128,17 +123,14 @@ class InfoListActivity : AppCompatActivity() {
             if (name.isNotEmpty()) {
                 lifecycleScope.launch(Dispatchers.IO) {
                     if (doctor == null) {
-                        // Додаємо нового
                         val newDoctor = Doctor(name = name, specialization = spec, cabinet = cab)
                         db.doctorDao().insert(newDoctor)
                     } else {
-                        // Оновлюємо існуючого
                         doctor.name = name
                         doctor.specialization = spec
                         doctor.cabinet = cab
                         db.doctorDao().update(doctor)
                     }
-                    // Оновлюємо список на екрані
                     withContext(Dispatchers.Main) { loadDoctors() }
                 }
             }
@@ -147,7 +139,6 @@ class InfoListActivity : AppCompatActivity() {
         builder.show()
     }
 
-    // Функція підтвердження видалення
     private fun showDeleteConfirmation(doctor: Doctor) {
         AlertDialog.Builder(this)
             .setTitle("Видалення")
