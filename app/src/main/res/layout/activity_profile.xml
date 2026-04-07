@@ -12,6 +12,18 @@
         android:padding="32dp"
         android:gravity="center_horizontal">
 
+        <ImageButton
+            android:id="@+id/btnBackProfile"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start"
+            android:layout_marginStart="-12dp"
+            android:layout_marginTop="-12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Назад"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="#333333" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -95,6 +107,5 @@
             android:text="Зберегти зміни"
             android:textSize="16sp"
             app:cornerRadius="12dp" />
-
     </LinearLayout>
 </ScrollView>

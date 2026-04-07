@@ -35,6 +35,13 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.title = "Мій профіль"
+
+        findViewById<android.widget.ImageButton>(R.id.btnBackProfile).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         ivProfilePhoto = findViewById(R.id.ivProfilePhoto)
         etProfileName = findViewById(R.id.etProfileName)
         etProfileEmail = findViewById(R.id.etProfileEmail)
@@ -104,5 +111,10 @@ class ProfileActivity : AppCompatActivity() {
             Toast.makeText(this, "Профіль успішно оновлено!", Toast.LENGTH_SHORT).show()
             finish() // Закриваємо профіль і повертаємось в меню
         }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressedDispatcher.onBackPressed()
+        return true
     }
 }
